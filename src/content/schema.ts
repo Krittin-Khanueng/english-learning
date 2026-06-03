@@ -38,7 +38,7 @@ export const QuizQuestionSchema = z
   ])
   .superRefine((q, ctx) => {
     if ((q.type === 'choice' || q.type === 'listen') && q.answerIndex >= q.options.length) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'answerIndex out of bounds' });
+      ctx.addIssue({ code: 'custom', message: 'answerIndex out of bounds' });
     }
   });
 
