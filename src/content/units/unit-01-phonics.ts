@@ -16,7 +16,7 @@ export const unit01Phonics: Unit = {
         { wordEn: 'bed', meaningTh: 'เตียง — เสียง /ɛ/ (เอ็ห)', exampleEn: 'a bed', exampleTh: 'เตียงหนึ่งหลัง' },
         { wordEn: 'sit', meaningTh: 'นั่ง — เสียง /ɪ/ (อิ)', exampleEn: 'Please sit.', exampleTh: 'กรุณานั่ง' },
         { wordEn: 'hot', meaningTh: 'ร้อน — เสียง /ɒ/ (ออ)', exampleEn: 'It is hot.', exampleTh: 'มันร้อน' },
-        { wordEn: 'cup', meaningTh: 'แก้ว/ถ้วย — เสียง /ʌ/ (อา)', exampleEn: 'a cup', exampleTh: 'แก้วหนึ่งใบ' },
+        { wordEn: 'cup', meaningTh: 'แก้ว/ถ้วย — เสียง /ʌ/ (อะ)', exampleEn: 'a cup', exampleTh: 'แก้วหนึ่งใบ' },
       ],
       dialogue: [
         { speaker: 'ครู', en: 'Look at this: c-a-t. What word is this?', th: 'ดูนี่: c-a-t คำนี้คืออะไร?' },
@@ -25,7 +25,7 @@ export const unit01Phonics: Unit = {
       ],
       grammar: {
         titleTh: 'สระเสียงสั้นทั้ง 5',
-        bodyTh: 'a = /æ/ เหมือน "แอ" (cat)\ne = /ɛ/ เหมือน "เอ็ห" (bed)\ni = /ɪ/ เหมือน "อิ" (sit)\no = /ɒ/ เหมือน "ออ" (hot)\nu = /ʌ/ เหมือน "อา" (cup)',
+        bodyTh: 'a = /æ/ เหมือน "แอ" (cat)\ne = /ɛ/ เหมือน "เอ็ห" (bed)\ni = /ɪ/ เหมือน "อิ" (sit)\no = /ɒ/ เหมือน "ออ" (hot)\nu = /ʌ/ เหมือน "อะ" สั้นๆ (cup)',
       },
       quiz: [
         { type: 'choice', promptTh: 'คำว่า "cat" ใช้เสียงสระอะไร?', question: 'cat', options: ['/æ/ เหมือน "แอ"', '/ɪ/ เหมือน "อิ"', '/ʌ/ เหมือน "อา"'], answerIndex: 0 },

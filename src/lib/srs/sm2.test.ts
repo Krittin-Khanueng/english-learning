@@ -37,4 +37,12 @@ describe('SM-2 review', () => {
     const r = review(fresh, 'easy');
     expect(r.ease).toBeGreaterThan(2.5);
   });
+
+  test('"hard" does not reset — increments repetitions and reduces ease', () => {
+    const r = review({ repetitions: 2, intervalDays: 6, ease: 1.5 }, 'hard');
+    expect(r.repetitions).toBe(3);
+    expect(r.intervalDays).toBe(Math.round(6 * r.ease));
+    expect(r.ease).toBeLessThan(1.5);
+    expect(r.ease).toBeGreaterThanOrEqual(1.3);
+  });
 });

@@ -33,4 +33,10 @@ describe('UnitSchema', () => {
     bad.lessons[0].quiz[0].answerIndex = -1;
     expect(() => UnitSchema.parse(bad)).toThrow();
   });
+
+  test('rejects a choice whose answerIndex is out of bounds', () => {
+    const bad = structuredClone(validUnit);
+    bad.lessons[0].quiz[0].answerIndex = 5; // only 2 options
+    expect(() => UnitSchema.parse(bad)).toThrow();
+  });
 });

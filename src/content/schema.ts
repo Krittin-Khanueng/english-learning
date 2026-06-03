@@ -14,27 +14,33 @@ export const DialogueLineSchema = z.object({
   th: z.string().optional(),
 });
 
-export const QuizQuestionSchema = z.discriminatedUnion('type', [
-  z.object({
-    type: z.literal('choice'),
-    promptTh: z.string(),
-    question: z.string(),
-    options: z.array(z.string()).min(2),
-    answerIndex: z.number().int().nonnegative(),
-  }),
-  z.object({
-    type: z.literal('fill'),
-    promptTh: z.string(),
-    sentence: z.string(),
-    answer: z.string().min(1),
-  }),
-  z.object({
-    type: z.literal('listen'),
-    audioText: z.string().min(1),
-    options: z.array(z.string()).min(2),
-    answerIndex: z.number().int().nonnegative(),
-  }),
-]);
+export const QuizQuestionSchema = z
+  .discriminatedUnion('type', [
+    z.object({
+      type: z.literal('choice'),
+      promptTh: z.string(),
+      question: z.string(),
+      options: z.array(z.string()).min(2),
+      answerIndex: z.number().int().nonnegative(),
+    }),
+    z.object({
+      type: z.literal('fill'),
+      promptTh: z.string(),
+      sentence: z.string(),
+      answer: z.string().min(1),
+    }),
+    z.object({
+      type: z.literal('listen'),
+      audioText: z.string().min(1),
+      options: z.array(z.string()).min(2),
+      answerIndex: z.number().int().nonnegative(),
+    }),
+  ])
+  .superRefine((q, ctx) => {
+    if ((q.type === 'choice' || q.type === 'listen') && q.answerIndex >= q.options.length) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'answerIndex out of bounds' });
+    }
+  });
 
 export const LessonSchema = z.object({
   slug: z.string().min(1),
