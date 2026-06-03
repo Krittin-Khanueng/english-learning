@@ -16,6 +16,14 @@ export async function completeLesson(lessonId: string, score: number) {
   }, { onConflict: 'user_id,lesson_id' });
   if (error) throw error;
 
-  // M2 hooks (added later): create SRS cards for this lesson's vocab + bump daily activity.
+  // Create SRS cards for this lesson's vocab (idempotent: ignore duplicates).
+  const { data: vocabRows } = await supabase
+    .from('vocab').select('id').eq('lesson_id', lessonId);
+  if (vocabRows?.length) {
+    await supabase.from('srs_cards').upsert(
+      vocabRows.map((v) => ({ user_id: user.id, vocab_id: v.id })),
+      { onConflict: 'user_id,vocab_id', ignoreDuplicates: true },
+    );
+  }
   return { ok: true };
 }
